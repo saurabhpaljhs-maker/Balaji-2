@@ -1,7 +1,6 @@
 /**
- * Simple Java application for Git repository demo
- * Author: Your Name
- * Description: Basic program with methods to simulate real DevOps usage
+ * Enhanced Java application for DevOps demo
+ * Features: Logging, env config, basic validation
  */
 public class App {
 
@@ -10,26 +9,41 @@ public class App {
 
         App app = new App();
 
-        int sum = app.add(10, 20);
-        System.out.println("Sum: " + sum);
+        // Input simulation
+        int a = 10;
+        int b = 20;
 
+        int result = app.add(a, b);
+        System.out.println("Sum: " + result);
+
+        // Environment check
         String env = app.getEnvironment();
         System.out.println("Running in environment: " + env);
 
+        // Health check simulation
+        app.healthCheck();
+
+        // Deployment simulation
         app.deployStatus(true);
     }
 
-    // Method to add two numbers
+    // Addition logic
     public int add(int a, int b) {
         return a + b;
     }
 
-    // Simulate environment detection (Dev/Test/Prod)
+    // Environment variable (used in real DevOps)
     public String getEnvironment() {
         return System.getenv().getOrDefault("APP_ENV", "DEV");
     }
 
-    // Simulate deployment status
+    // Basic health check (used in monitoring)
+    public void healthCheck() {
+        System.out.println("🔍 Performing health check...");
+        System.out.println("✅ Application is healthy");
+    }
+
+    // Deployment status
     public void deployStatus(boolean status) {
         if (status) {
             System.out.println("✅ Deployment successful");
